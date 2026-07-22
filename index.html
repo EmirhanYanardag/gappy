@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f8f1">
+  <meta name="description" content="$GAPPY — the gap was never meant to be closed. ETH to 140K.">
+  <title>$GAPPY — ETH TO 140K</title>
+  <link rel="preload" href="assets/gappy-bg.jpg" as="image">
+  <link rel="preload" href="assets/gappy-logo.png" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="page-background" aria-hidden="true"></div>
+  <div class="floating-heads" aria-hidden="true"></div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="hero-content shell">
+        <img class="hero-logo" src="assets/gappy-logo.png" alt="Gappy" width="1536" height="1024">
+        <h1 id="hero-title">ETH TO 140K</h1>
+        <p class="hero-copy">The gap was never meant to be closed.</p>
+        <div class="hero-actions" aria-label="Gappy links">
+          <a class="button button-primary" href="https://www.ponsfamily.com/launchpad/0x385354AC9Cc1bFC1776Df4E65a33ee2278631d8D" target="_blank" rel="noopener noreferrer">Buy</a>
+          <a class="button" href="https://x.com/i/communities/2025036678352519528" target="_blank" rel="noopener noreferrer">Community</a>
+          <a class="button" href="https://x.com/gaptoothlizard" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+        <button
+          class="hero-ca"
+          type="button"
+          aria-label="Copy GAPPY contract address"
+          title="Click to copy contract address">
+          <span class="hero-ca-label">CA:</span>
+          <span class="hero-ca-address"></span>
+          <span class="hero-ca-copy">Copy</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Infinite hero ticker; both identical sequences are rendered by script.js. -->
+    <div class="marquee" aria-label="ETH TO 140K · $GAPPY · LIZARD · ROBIN IN THE HOOD SZN. · LIZARDRY · $GAPPY"></div>
+
+    <!-- Chart -->
+    <section class="chart-section section reveal" id="chart" aria-labelledby="chart-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="chart-title">CHART</h2>
+          <p class="section-copy">Watch the gap move in real time.</p>
+        </div>
+        <div class="market-shell">
+          <div class="market-toolbar">
+            <div class="market-pair">
+              <span class="market-symbol" id="market-symbol">GAPPY / WETH</span>
+              <span class="market-network" id="market-network">ROBINHOOD · UNISWAP V3</span>
+            </div>
+            <a class="dex-link is-disabled" aria-disabled="true" target="_blank" rel="noopener noreferrer">Open Dexscreener</a>
+          </div>
+          <div class="market-stats" aria-label="Gappy market statistics">
+            <div class="market-stat"><span>Price USD</span><strong data-stat="price">—</strong></div>
+            <div class="market-stat"><span>Market Cap</span><strong data-stat="market-cap">—</strong></div>
+            <div class="market-stat"><span>Liquidity</span><strong data-stat="liquidity">—</strong></div>
+            <div class="market-stat"><span>24H Volume</span><strong data-stat="volume">—</strong></div>
+            <div class="market-stat"><span>24H Change</span><strong data-stat="change">—</strong></div>
+            <div class="market-stat"><span>24H Buys</span><strong data-stat="buys">—</strong></div>
+            <div class="market-stat"><span>24H Sells</span><strong data-stat="sells">—</strong></div>
+          </div>
+          <div class="custom-chart-container">
+            <div class="gappy-line-chart" id="gappy-line-chart">
+              <svg
+                class="gappy-line-chart__svg"
+                id="gappy-line-chart-svg"
+                role="img"
+                aria-label="GAPPY to WETH historical USD price line chart">
+                <defs>
+                  <linearGradient id="gappy-chart-fill-1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7ebf6a" stop-opacity="0.28"></stop>
+                    <stop offset="100%" stop-color="#7ebf6a" stop-opacity="0.01"></stop>
+                  </linearGradient>
+                  <filter id="gappy-chart-glow-1" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="0.6" result="blur"></feGaussianBlur>
+                    <feComponentTransfer in="blur" result="soft-glow"><feFuncA type="linear" slope="0.3"></feFuncA></feComponentTransfer>
+                    <feMerge><feMergeNode in="soft-glow"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                  </filter>
+                </defs>
+                <g class="chart-grid"></g>
+                <path class="chart-area" fill="url(#gappy-chart-fill-1)"></path>
+                <path class="chart-line" filter="url(#gappy-chart-glow-1)"></path>
+                <g class="chart-axis-labels"></g>
+                <g class="chart-current-price"></g>
+                <g class="chart-crosshair" hidden></g>
+                <rect class="chart-hit-area" fill="transparent"></rect>
+              </svg>
+              <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+              <p class="visually-hidden" id="chart-accessible-summary"></p>
+            </div>
+            <div class="chart-waiting" id="chart-waiting" role="status" aria-live="polite">
+              <span class="chart-state-message">Loading real market history...</span>
+              <button class="chart-retry" id="chart-retry" type="button" hidden>Retry</button>
+            </div>
+          </div>
+          <div class="market-footer">
+            <span class="live-label">Dexscreener · Live market</span>
+            <span class="chart-status" id="chart-status" aria-live="polite">Resolving pair</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-width artwork marquee; rows are rendered once by script.js. -->
+    <section class="gallery-marquee reveal" id="community" aria-label="Gappy artwork gallery"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer reveal">
+    <div class="shell footer-inner">
+      <a href="#top" aria-label="Back to top">
+        <img src="assets/gappy-logo.png" alt="Gappy" width="1536" height="1024" loading="lazy">
+      </a>
+      <p>$GAPPY</p>
+      <span>ETH TO 140K</span>
+    </div>
+  </footer>
+
+  <!-- Copy notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Contract address copied!</div>
+</body>
+</html>
